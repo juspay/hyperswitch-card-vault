@@ -18,6 +18,8 @@ pub async fn get_or_insert(
     fingerprint_id: Option<Secret<String>>,
 ) -> Result<Fingerprint, ContainerError<error::FingerprintDBError>> {
     // The HMAC derivation (the fingerprint-specific envelope) computes the primary key.
+    // The HMAC key is supplied by the caller by design and is not stored, so reproducing a
+    // fingerprint hash requires both the same key and the same data.
     let algo = HmacSha512::<1>::new(key.map(|inner| inner.into_bytes()));
     let fingerprint_hash = algo.encode(data.expose().into_bytes().into())?;
 

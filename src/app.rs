@@ -231,6 +231,10 @@ pub async fn server_builder(
         // internal key manager, `entity` under the external key manager.
         .route("/entity", post(routes::entity::create_entity));
 
+    // `middleware` is part of the `release` feature set, so published Docker images have it enabled.
+    // This JWE/JWS layer wraps every route registered above this point and verifies the caller's
+    // signature. Routes registered below it are not wrapped; the locker is an internal service,
+    // not exposed to the internet.
     #[cfg(feature = "middleware")]
     {
         router = router.layer(middleware::from_fn_with_state(
@@ -315,6 +319,9 @@ pub async fn server_builder(
 
     logger::debug!(startup_config=?global_app_state.global_config);
 
+    // `[tls]` is optional so that TLS can instead be terminated upstream. One of the two is needed:
+    // the JWE/JWS `middleware` (enabled in `release` builds and Docker images) does not cover every
+    // route (e.g. `/custodian`).
     if let Some(tls_config) = &global_app_state.global_config.tls {
         let tcp_listener = std::net::TcpListener::bind(socket_addr)?;
         let rusttls_config =

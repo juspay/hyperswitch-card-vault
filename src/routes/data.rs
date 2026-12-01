@@ -259,6 +259,10 @@ pub async fn retrieve_card(
 ///
 /// A batched request derives its fingerprints concurrently; `x-fingerprint-id` applies only to a
 /// single one.
+///
+/// With the `middleware` feature (part of `release`, so enabled in published Docker images), only
+/// callers holding the tenant's signing key can reach this. A lookup matches an existing fingerprint
+/// only for the same `data` and `key`.
 #[tracing::instrument(skip_all)]
 pub async fn get_or_insert_fingerprint(
     TenantStateResolver(tenant_app_state): TenantStateResolver,

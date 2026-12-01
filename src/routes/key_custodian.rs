@@ -53,6 +53,14 @@ pub struct CustodianRespPayload {
 ///
 /// Function for registering routes that is specifically handling the custodian apis
 ///
+/// These routes unlock a tenant, so they sit outside the JWE/JWS `middleware` (enabled in
+/// `release` builds and Docker images), which needs an unlocked tenant.
+///
+/// Access is restricted by the locker security group: the locker is an internal service, not exposed
+/// to the internet, and custodian keys can be provided only from within its EKS environment.
+/// `TenantId` rejects requests once the tenant is unlocked. Unlocking succeeds only if both halves
+/// form the key that decrypts the configured master key; AES-GCM validation prevents unauthorized
+/// key injection.
 pub fn serve() -> axum::Router<Arc<GlobalAppState>> {
     axum::Router::new()
         .route("/key1", post(key1))

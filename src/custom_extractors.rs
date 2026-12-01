@@ -10,6 +10,10 @@ use crate::{
     tenant::GlobalAppState,
 };
 
+/// Selects the tenant named in `x-tenant-id`; it does not authenticate the caller.
+/// With the `middleware` feature (part of `release`, so enabled in published Docker images),
+/// wrapped routes authenticate callers by verifying the request's JWS against this tenant's public
+/// key (see `middleware::middleware`).
 #[derive(Clone)]
 pub struct TenantStateResolver(pub Arc<TenantAppState>);
 
