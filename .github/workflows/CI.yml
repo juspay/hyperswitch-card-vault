@@ -71,10 +71,10 @@ jobs:
         with:
           toolchain: "${{ env.rust_version }}"
 
-      - uses: Swatinem/rust-cache@v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install cargo-hack
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cargo-hack
           checksum: true
@@ -108,18 +108,18 @@ jobs:
           components: clippy
 
       - name: Install cargo-hack
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cargo-hack
           checksum: true
 
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cargo-nextest
           checksum: true
 
-      - uses: Swatinem/rust-cache@v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Run clippy
         shell: bash

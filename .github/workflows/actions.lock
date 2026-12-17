@@ -8,17 +8,17 @@ workflows:
         - 'crate-ci/typos@master'
         - 'dtolnay/rust-toolchain@master'
         - 'rui314/setup-mold@v1'
-        - 'swatinem/rust-cache@v2.9.1'
-        - 'taiki-e/install-action@v2.90.8'
+        - 'swatinem/rust-cache@v2.9.3'
+        - 'taiki-e/install-action@v2.90.19'
     '.github/workflows/migration-check.yml':
         - 'actions/checkout@v7.0.1'
-        - 'baptiste0928/cargo-install@v3.4.0'
+        - 'baptiste0928/cargo-install@v3.5.0'
         - 'dtolnay/rust-toolchain@master'
     '.github/workflows/release-new-version.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
         - 'dtolnay/rust-toolchain@master'
-        - 'taiki-e/install-action@v2.90.8'
+        - 'taiki-e/install-action@v2.90.19'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -30,9 +30,9 @@ dependencies:
         commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
-    'baptiste0928/cargo-install@v3.4.0':
-        ref: 'v3.4.0'
-        commit: 'sha1-f204293d9709061b7bc1756fec3ec4e2cd57dec0'
+    'baptiste0928/cargo-install@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-8195d4f734a149db85385bb4102b42efcd373759'
         owner_id: 22115890
         repo_id: 429360691
     'crate-ci/typos@master':
@@ -50,13 +50,13 @@ dependencies:
         commit: 'sha1-339e96b4ff1f3bd865856ba4cbbe8818a7acb038'
         owner_id: 47400
         repo_id: 479867630
-    'swatinem/rust-cache@v2.9.1':
-        ref: 'v2.9.1'
-        commit: 'sha1-c19371144df3bb44fab255c43d04cbc2ab54d1c4'
+    'swatinem/rust-cache@v2.9.3':
+        ref: 'v2.9.3'
+        commit: 'sha1-d1527c8f67ef9af357290475d4af4b0fab8f12e0'
         owner_id: 580492
         repo_id: 298565987
-    'taiki-e/install-action@v2.90.8':
-        ref: 'v2.90.8'
-        commit: 'sha1-fe3acb53a98b62c772db35de75ce0e4595e7ca8c'
+    'taiki-e/install-action@v2.90.19':
+        ref: 'v2.90.19'
+        commit: 'sha1-b1bff72f9b577aab3eca17ec2d85fb5926c2c457'
         owner_id: 43724913
         repo_id: 442947557
