@@ -1,9 +1,20 @@
 name: CI
 
 on:
+  pull_request:
+    types:
+      - opened
+      - ready_for_review
+      - reopened
+      - synchronize
+
   push:
     branches:
       - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   RUSTFLAGS: "-D warnings"
@@ -113,6 +124,15 @@ jobs:
       - name: Run clippy
         shell: bash
         run: cargo clippy --all-features --all-targets
+
+      - name: Check Cargo.lock changed
+        if: ${{ github.event_name == 'pull_request' }}
+        shell: bash
+        run: |
+          if ! git diff --exit-code -- Cargo.lock; then
+            echo "::error::Cargo.lock was modified while running clippy. Run clippy locally, then commit and push the updated Cargo.lock."
+            exit 1
+          fi
 
       - name: Cargo hack
         shell: bash

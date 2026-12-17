@@ -3,25 +3,13 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/CI-pr.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.4.0'
-        - 'crate-ci/typos@master'
-        - 'dtolnay/rust-toolchain@master'
-        - 'rui314/setup-mold@v1'
-        - 'swatinem/rust-cache@v2.9.1'
-        - 'taiki-e/install-action@v2.90.8'
-    '.github/workflows/CI-push.yml':
+    '.github/workflows/CI.yml':
         - 'actions/checkout@v7.0.1'
         - 'crate-ci/typos@master'
         - 'dtolnay/rust-toolchain@master'
         - 'rui314/setup-mold@v1'
         - 'swatinem/rust-cache@v2.9.1'
         - 'taiki-e/install-action@v2.90.8'
-    '.github/workflows/build-and-push-docker-image.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'docker/build-push-action@v5.4.0'
-        - 'docker/login-action@v3.7.0'
     '.github/workflows/migration-check.yml':
         - 'actions/checkout@v7.0.1'
         - 'baptiste0928/cargo-install@v3.4.0'
@@ -52,16 +40,6 @@ dependencies:
         commit: 'sha1-b41eb62e9a8096c9ba6636e2365d3f56018a203c'
         owner_id: 36412122
         repo_id: 181782286
-    'docker/build-push-action@v5.4.0':
-        ref: 'v5.4.0'
-        commit: 'sha1-ca052bb54ab0790a636c9b5f226502c73d547a25'
-        owner_id: 5429470
-        repo_id: 241092383
-    'docker/login-action@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-c94ce9fb468520275223c153574b00df6fe4bcc9'
-        owner_id: 5429470
-        repo_id: 287743349
     'dtolnay/rust-toolchain@master':
         ref: 'master'
         commit: 'sha1-df2a88e9fe4098bad09cb42c3dec7187f15861fc'
