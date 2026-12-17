@@ -55,11 +55,11 @@ jobs:
           toolchain: stable 2 weeks ago
           components: rustfmt
 
-      - uses: baptiste0928/cargo-install@v3.5.0
+      - name: Install diesel-cli
+        uses: taiki-e/install-action@v2.90.19
         with:
-          crate: diesel_cli
-          features: postgres
-          args: --no-default-features
+          tool: diesel_cli@2.4.1
+          checksum: true
 
       - name: Verify `diesel migration run` stays consistent
         shell: bash

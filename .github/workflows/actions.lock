@@ -12,8 +12,8 @@ workflows:
         - 'taiki-e/install-action@v2.90.19'
     '.github/workflows/migration-check.yml':
         - 'actions/checkout@v7.0.1'
-        - 'baptiste0928/cargo-install@v3.5.0'
         - 'dtolnay/rust-toolchain@master'
+        - 'taiki-e/install-action@v2.90.19'
     '.github/workflows/release-new-version.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
@@ -30,11 +30,6 @@ dependencies:
         commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
-    'baptiste0928/cargo-install@v3.5.0':
-        ref: 'v3.5.0'
-        commit: 'sha1-8195d4f734a149db85385bb4102b42efcd373759'
-        owner_id: 22115890
-        repo_id: 429360691
     'crate-ci/typos@master':
         ref: 'master'
         commit: 'sha1-b41eb62e9a8096c9ba6636e2365d3f56018a203c'
