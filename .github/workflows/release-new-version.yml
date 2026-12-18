@@ -7,6 +7,7 @@ jobs:
   create-release:
     name: Release a new version
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       contents: read # To checkout repository
 
@@ -33,13 +34,13 @@ jobs:
           toolchain: stable 2 weeks ago
 
       - name: Install cocogitto
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cocogitto@5.4.0
           checksum: true
 
       - name: Install git-cliff
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: git-cliff@2.7.0
           checksum: true

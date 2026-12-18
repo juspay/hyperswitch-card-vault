@@ -1,9 +1,20 @@
 name: CI
 
 on:
+  pull_request:
+    types:
+      - opened
+      - ready_for_review
+      - reopened
+      - synchronize
+
   push:
     branches:
       - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   RUSTFLAGS: "-D warnings"
@@ -60,10 +71,10 @@ jobs:
         with:
           toolchain: "${{ env.rust_version }}"
 
-      - uses: Swatinem/rust-cache@v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install cargo-hack
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cargo-hack
           checksum: true
@@ -97,22 +108,31 @@ jobs:
           components: clippy
 
       - name: Install cargo-hack
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cargo-hack
           checksum: true
 
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.90.19
         with:
           tool: cargo-nextest
           checksum: true
 
-      - uses: Swatinem/rust-cache@v2.9.1
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Run clippy
         shell: bash
         run: cargo clippy --all-features --all-targets
+
+      - name: Check Cargo.lock changed
+        if: ${{ github.event_name == 'pull_request' }}
+        shell: bash
+        run: |
+          if ! git diff --exit-code -- Cargo.lock; then
+            echo "::error::Cargo.lock was modified while running clippy. Run clippy locally, then commit and push the updated Cargo.lock."
+            exit 1
+          fi
 
       - name: Cargo hack
         shell: bash
