@@ -52,7 +52,7 @@ console-subscriber = { version = "0.4.0", optional = true }
 http-body-util = "0.1.2"
 
 diesel = { version = "2.3.12", features = ["postgres", "serde_json", "time", "i-implement-a-third-party-backend-and-opt-into-breaking-changes"] }
-async-bb8-diesel = "0.3.0"
+async-bb8-diesel = { version = "0.3.0", features = ["postgres"] }
 bb8 = "0.9.1"
 
 serde = { version = "1.0.228", features = ["derive"] }
@@ -141,3 +141,6 @@ unreachable = "warn"
 unwrap_in_result = "warn"
 unwrap_used = "warn"
 use_self = "warn"
+
+[patch.crates-io]
+async-bb8-diesel = { git = "https://github.com/juspay/async-bb8-diesel", tag = "v0.3.0-juspay.1" }
