@@ -213,12 +213,12 @@ pub struct Storage {
     kv_backend: Option<kv::KvBackend>,
 }
 
-type PgPool = bb8::Pool<async_bb8_diesel::ConnectionManager<PgConnection>>;
+type PgPool = bb8::Pool<async_bb8_diesel::PgConnectionManager<PgConnection>>;
 
 type PgPooledConn = async_bb8_diesel::Connection<PgConnection>;
 
 type PgPooledConnGuard<'a> =
-    bb8::PooledConnection<'a, async_bb8_diesel::ConnectionManager<PgConnection>>;
+    bb8::PooledConnection<'a, async_bb8_diesel::PgConnectionManager<PgConnection>>;
 
 #[derive(Debug, Clone, Copy, strum::IntoStaticStr)]
 #[strum(serialize_all = "snake_case")]
@@ -267,6 +267,7 @@ impl Storage {
     async fn create_database_connection_pool(
         database_config: &Database,
         schema: &str,
+        db_pool: DbPool,
     ) -> error_stack::Result<PgPool, error::StorageError> {
         let database_url = format!(
             "postgres://{}:{}@{}:{}/{}?application_name={}&options=-c search_path%3D{}",
@@ -279,7 +280,18 @@ impl Storage {
             schema
         );
 
-        let manager = async_bb8_diesel::ConnectionManager::<PgConnection>::new(database_url);
+        // Primary pools are writers (pinned to the primary across failover); replicas are readers.
+        let role = match db_pool {
+            DbPool::Primary => async_bb8_diesel::PgConnectionRole::Writer,
+            DbPool::Replica => async_bb8_diesel::PgConnectionRole::Reader,
+        };
+        crate::logger::debug!(
+            pool = %<&'static str>::from(db_pool),
+            role = ?role,
+            "building PostgreSQL connection pool with selected connection role",
+        );
+        let manager =
+            async_bb8_diesel::PgConnectionManager::<PgConnection>::new(database_url, role);
         let mut pool = bb8::Pool::builder();
 
         if let Some(value) = database_config.pool_size {
@@ -320,12 +332,13 @@ impl Storage {
         global_store: Arc<GlobalStore>,
         #[cfg(feature = "redis")] redis: Option<redis_store::TenantAwareRedisStore>,
     ) -> error_stack::Result<Self, error::StorageError> {
-        let pg_pool =
-            Arc::new(Self::create_database_connection_pool(primary_config, schema).await?);
+        let pg_pool = Arc::new(
+            Self::create_database_connection_pool(primary_config, schema, DbPool::Primary).await?,
+        );
 
         let replica_pool = match replica_config {
             Some(config) => Some(Arc::new(
-                Self::create_database_connection_pool(config, schema).await?,
+                Self::create_database_connection_pool(config, schema, DbPool::Replica).await?,
             )),
             None => None,
         };
